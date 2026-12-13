@@ -144,9 +144,6 @@ export const SYSTEM_LAB_SERVICE: Service = {
       "Otomatisasi Sistem, Arsitektur Cloud DevOps, POS Kasir, Custom SaaS",
     heroGlow: "green",
     accentColor: "#10b981",
-    portfolioDescription:
-      "Lihat arsitektur sistem dan aplikasi khusus yang telah kami bangun.",
-    portfolioLimit: 3,
     featuresTitle: "Kapabilitas Sistem",
     featuresHighlight: "System Lab",
     featuresDescription:

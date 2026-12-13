@@ -6,7 +6,6 @@ import { BorderGlow } from "@/components/effects/border-glow";
 import { SectionHeader } from "@/components/layout/section-header";
 import { HomeHero } from "@/components/sections/home-hero";
 import { ClientLogosSection } from "@/components/sections/client-logos";
-import { ProblemSolutionSection } from "@/components/sections/problem-solution";
 import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
 import { ServiceCard } from "@/components/sections/service-card";
 import { TestimonialsSection } from "@/components/sections/testimonial-marquee";
@@ -30,11 +29,6 @@ export default function HomePage() {
       {/* CLIENTS & PARTNERSHIP LOGO STRIP */}
       {/* ============================================ */}
       <ClientLogosSection />
-
-      {/* ============================================ */}
-      {/* BUSINESS CHALLENGES & SOLUTIONS SECTION */}
-      {/* ============================================ */}
-      <ProblemSolutionSection />
 
       {/* ============================================ */}
       {/* SMART WORKFLOW & FEATURES BENTO SECTION */}

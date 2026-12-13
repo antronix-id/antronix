@@ -127,9 +127,6 @@ export interface ServicePageCopy {
   heroGlow?: CosmicGlowColor;
   /** HEX aksen divisi — glow seksi masalah/solusi & fallback ikon fitur */
   accentColor: string;
-  portfolioDescription: string;
-  /** Batas jumlah proyek yang ditampilkan; tanpa nilai = semua */
-  portfolioLimit?: number;
   featuresTitle: string;
   featuresHighlight: string;
   featuresDescription: string;

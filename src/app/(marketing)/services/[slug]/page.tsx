@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ParallaxCosmic } from "@/components/effects/parallax-cosmic";
-import { SectionHeader } from "@/components/layout/section-header";
-import { PortfolioCard } from "@/components/sections/portfolio-card";
 import { LogoCarousel } from "@/components/sections/logo-carousel";
 import { FaqSection } from "@/components/sections/faq-scroller";
-import { PORTFOLIO, SERVICES, SERVICE_FAQ, PARTNER_STRIPS, getService } from "@/data";
+import { SERVICES, SERVICE_FAQ, PARTNER_STRIPS, getService } from "@/data";
 import { createMetadata } from "@/lib/metadata";
 import { ServiceFeatureGrid } from "./sections/feature-grid";
 import { ServicePricingTiers } from "./sections/pricing-tiers";
@@ -52,13 +50,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const { page } = service;
   const partnerStrip = PARTNER_STRIPS[service.slug];
-  const relatedPortfolio = PORTFOLIO.filter(
-    (item) => item.category === service.slug
-  );
-  const portfolioItems =
-    typeof page.portfolioLimit === "number"
-      ? relatedPortfolio.slice(0, page.portfolioLimit)
-      : relatedPortfolio;
 
   return (
     <div className="relative min-h-screen">
@@ -74,25 +65,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       {/* PARTNER / TECH LOGO STRIP (hanya divisi yang punya entri) */}
       {partnerStrip && <LogoCarousel {...partnerStrip} />}
-
-      {/* Related Portfolio */}
-      {portfolioItems.length > 0 && (
-        <section className="py-20 sm:py-28">
-          <div className="mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-10">
-            <SectionHeader
-              badge="Portfolio"
-              title="Proyek"
-              titleHighlight={service.title}
-              description={page.portfolioDescription}
-            />
-            <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
-              {portfolioItems.map((item, index) => (
-                <PortfolioCard key={item.id} item={item} index={index} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Features Section */}
       <ServiceFeatureGrid service={service} />

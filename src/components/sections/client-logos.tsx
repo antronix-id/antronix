@@ -11,13 +11,12 @@ export function ClientLogosSection() {
     <section
       id="clients"
       aria-label="Klien dan mitra terpercaya"
-      className="relative overflow-hidden py-4 sm:py-6"
+      className="relative z-30 -mt-12 sm:-mt-20 lg:-mt-28 overflow-hidden py-4 sm:py-6"
     >
       <ClientPlates
         count={8}
         motion="drift"
         speed={35}
-        stats={true}
         fixing="mixed"
         finish="auto"
         hideHeader={true}

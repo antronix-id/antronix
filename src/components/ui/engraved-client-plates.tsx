@@ -9,7 +9,6 @@ export type ClientPlateItem = {
   type: "caps" | "title" | "lower";
   fix: "screws" | "rivets";
   mark: string;
-  stat?: string;
 };
 
 export type ClientPlatesOptions = {
@@ -20,8 +19,6 @@ export type ClientPlatesOptions = {
   note?: string;
   /** How many plates, 4 to 8. */
   count?: number;
-  /** The quiet number under each plate. */
-  stats?: boolean;
   fixing?: "mixed" | "screws" | "rivets";
   /** "drift" sets the plates on a slow belt, with a Pause key. It never runs under reduced motion. */
   motion?: "static" | "drift";
@@ -43,26 +40,26 @@ const isDark = (host: Element, mq: MediaQueryList | null): boolean => {
 
 /** Klien bawaan Antronix untuk blok ini */
 export const ANTRONIX_CLIENTS: readonly ClientPlateItem[] = Object.freeze([
-  Object.freeze({ id: "fh-unpal", name: "FH UNPAL", kind: "Perguruan Tinggi", type: "caps" as const, fix: "screws" as const, mark: "hex", stat: "Portal Akademik & Mahasiswa" }),
-  Object.freeze({ id: "sjakhyakirti", name: "Sjakhyakirti", kind: "Universitas", type: "caps" as const, fix: "rivets" as const, mark: "drop", stat: "Sistem Informasi Kampus" }),
-  Object.freeze({ id: "aureo-coffee", name: "Aureo Coffee", kind: "Kafe & Roastery", type: "title" as const, fix: "screws" as const, mark: "crates", stat: "Website Branding & Menu Online" }),
-  Object.freeze({ id: "perumahan", name: "Perumahan", kind: "Real Estate", type: "caps" as const, fix: "rivets" as const, mark: "cairn", stat: "Katalog Properti Interaktif" }),
-  Object.freeze({ id: "rental-mobil", name: "Rental Mobil", kind: "Transportasi", type: "title" as const, fix: "screws" as const, mark: "stacks", stat: "Sistem Manajemen Armada" }),
-  Object.freeze({ id: "skincare", name: "skincare", kind: "E-Commerce", type: "lower" as const, fix: "rivets" as const, mark: "pair", stat: "Marketplace & Toko Online" }),
-  Object.freeze({ id: "resto-pos", name: "POS Resto", kind: "Sistem Kasir", type: "caps" as const, fix: "screws" as const, mark: "tally", stat: "Cloud POS & Multi-Cabang" }),
-  Object.freeze({ id: "pesan-cafe", name: "Pesan Cafe", kind: "Smart Ordering", type: "title" as const, fix: "rivets" as const, mark: "fen", stat: "QR Order Terintegrasi" }),
+  Object.freeze({ id: "fh-unpal", name: "FH UNPAL", kind: "Perguruan Tinggi", type: "caps" as const, fix: "screws" as const, mark: "hex" }),
+  Object.freeze({ id: "sjakhyakirti", name: "Sjakhyakirti", kind: "Universitas", type: "caps" as const, fix: "rivets" as const, mark: "drop" }),
+  Object.freeze({ id: "aureo-coffee", name: "Aureo Coffee", kind: "Kafe & Roastery", type: "title" as const, fix: "screws" as const, mark: "crates" }),
+  Object.freeze({ id: "perumahan", name: "Perumahan", kind: "Real Estate", type: "caps" as const, fix: "rivets" as const, mark: "cairn" }),
+  Object.freeze({ id: "rental-mobil", name: "Rental Mobil", kind: "Transportasi", type: "title" as const, fix: "screws" as const, mark: "stacks" }),
+  Object.freeze({ id: "skincare", name: "skincare", kind: "E-Commerce", type: "lower" as const, fix: "rivets" as const, mark: "pair" }),
+  Object.freeze({ id: "resto-pos", name: "POS Resto", kind: "Sistem Kasir", type: "caps" as const, fix: "screws" as const, mark: "tally" }),
+  Object.freeze({ id: "pesan-cafe", name: "Pesan Cafe", kind: "Smart Ordering", type: "title" as const, fix: "rivets" as const, mark: "fen" }),
 ]);
 
 /** The original sample clients from the block */
 export const SAMPLE_CLIENTS: readonly ClientPlateItem[] = Object.freeze([
-  Object.freeze({ id: "fenmoor", name: "Fenmoor", kind: "Energy co-op", type: "caps" as const, fix: "screws" as const, mark: "fen", stat: "4,100 meters read every hour" }),
-  Object.freeze({ id: "allard", name: "Allard", kind: "Robotics lab", type: "caps" as const, fix: "rivets" as const, mark: "hex", stat: "96 robot cells on one scheduler" }),
-  Object.freeze({ id: "lading", name: "Lading", kind: "Freight API", type: "title" as const, fix: "screws" as const, mark: "crates", stat: "2.3 M shipments routed a month" }),
-  Object.freeze({ id: "understudy", name: "understudy", kind: "Agent studio", type: "lower" as const, fix: "rivets" as const, mark: "pair", stat: "312 agents in production" }),
-  Object.freeze({ id: "northmere", name: "Northmere", kind: "Water telemetry", type: "caps" as const, fix: "screws" as const, mark: "drop", stat: "11,400 sensors on one bus" }),
-  Object.freeze({ id: "tallyman", name: "Tallyman", kind: "Ledger API", type: "title" as const, fix: "rivets" as const, mark: "tally", stat: "£1.2 bn reconciled nightly" }),
-  Object.freeze({ id: "cairnfield", name: "Cairnfield", kind: "Solar farms", type: "caps" as const, fix: "screws" as const, mark: "cairn", stat: "38 MW behind one dashboard" }),
-  Object.freeze({ id: "seastack", name: "seastack", kind: "Edge inference", type: "lower" as const, fix: "rivets" as const, mark: "stacks", stat: "40 edge sites, one fleet" }),
+  Object.freeze({ id: "fenmoor", name: "Fenmoor", kind: "Energy co-op", type: "caps" as const, fix: "screws" as const, mark: "fen" }),
+  Object.freeze({ id: "allard", name: "Allard", kind: "Robotics lab", type: "caps" as const, fix: "rivets" as const, mark: "hex" }),
+  Object.freeze({ id: "lading", name: "Lading", kind: "Freight API", type: "title" as const, fix: "screws" as const, mark: "crates" }),
+  Object.freeze({ id: "understudy", name: "understudy", kind: "Agent studio", type: "lower" as const, fix: "rivets" as const, mark: "pair" }),
+  Object.freeze({ id: "northmere", name: "Northmere", kind: "Water telemetry", type: "caps" as const, fix: "screws" as const, mark: "drop" }),
+  Object.freeze({ id: "tallyman", name: "Tallyman", kind: "Ledger API", type: "title" as const, fix: "rivets" as const, mark: "tally" }),
+  Object.freeze({ id: "cairnfield", name: "Cairnfield", kind: "Solar farms", type: "caps" as const, fix: "screws" as const, mark: "cairn" }),
+  Object.freeze({ id: "seastack", name: "seastack", kind: "Edge inference", type: "lower" as const, fix: "rivets" as const, mark: "stacks" }),
 ]);
 
 /** Engraved marks on a 32 grid: strokes and fills are both cut, so both read the same in either finish. */
@@ -86,7 +83,6 @@ const DEFAULTS: Required<ClientPlatesOptions> = Object.freeze({
   title: "Dipercaya Berbagai Bisnis",
   note: "Digunakan dalam produksi oleh berbagai brand dan institusi di Indonesia.",
   count: 8,
-  stats: true,
   fixing: "mixed",
   motion: "drift",
   speed: 35,
@@ -147,7 +143,6 @@ function normalise(opts: ClientPlatesOptions = {}, prev: Required<ClientPlatesOp
   const pool = o.clients || prev.clients || ANTRONIX_CLIENTS;
   o.clients = pool;
   o.count = Math.min(pool.length, Math.max(4, Math.round(Number(o.count)) || pool.length));
-  o.stats = o.stats !== false && o.stats !== "false";
   if (!FIXINGS.includes(o.fixing)) o.fixing = DEFAULTS.fixing;
   if (!MOTIONS.includes(o.motion)) o.motion = DEFAULTS.motion;
   o.speed = Math.min(80, Math.max(10, Math.round(Number(o.speed)) || DEFAULTS.speed));
@@ -224,13 +219,11 @@ function mount(host: HTMLElement, opts: ClientPlatesOptions = {}) {
         .map(
           (c) => `<li class="cpl-item">
     ${plateHtml(c, o, dup ? `${uid}d` : uid)}
-    ${o.stats ? `<p class="cpl-stat">${esc(c.stat || "")}</p>` : ""}
   </li>`
         )
         .join("");
     root.dataset.count = String(o.count);
     root.dataset.motion = o.motion;
-    root.dataset.stats = String(o.stats);
     root.dataset.paused = String(paused);
     root.style.setProperty("--cpl-lap", `${lapSeconds(o.count, o.speed)}s`);
     root.style.setProperty("--cpl-engrave", `url(#${uid}-cut)`);
@@ -475,14 +468,6 @@ const CSS = `
   list-style: none;
 }
 .cpl-item { min-width: 0; }
-.cpl-stat {
-  margin: 10px 0 0;
-  padding-left: 2px;
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--tui-ink-2);
-  text-wrap: balance;
-}
 
 .cpl-plate {
   container-type: inline-size;
@@ -613,7 +598,6 @@ const CSS = `
 @container cpl (max-width: 599px) {
   .cpl-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .cpl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
-  .cpl-stat { font-size: 11.5px; margin-top: 8px; }
   .cpl[data-motion='drift'] .cpl-item { width: 160px; margin-left: 14px; }
 }
 

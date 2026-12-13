@@ -141,8 +141,6 @@ export const WEB_STUDIO_SERVICE: Service = {
     heroTagline:
       "Website Performance Tinggi, Konversi Maksimal, Modern, Cepat, SEO Optimized",
     accentColor: "#06b6d4",
-    portfolioDescription:
-      "Lihat hasil karya dan proyek impian klien yang telah kami realisasikan.",
     featuresTitle: "Apa yang Kami",
     featuresHighlight: "Tawarkan",
     featuresDescription:

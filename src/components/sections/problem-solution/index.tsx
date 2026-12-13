@@ -8,7 +8,6 @@ interface ProblemSolutionSectionProps {
   problemsAndSolutions?: ProblemSolution[];
   serviceTitle?: string;
   badgeText?: string;
-  glowColor?: string;
   services?: Service[];
 }
 
@@ -108,7 +107,6 @@ export function ProblemSolutionSection({
   problemsAndSolutions,
   serviceTitle,
   badgeText = "Tantangan Bisnis",
-  glowColor = "#3b82f6",
 }: ProblemSolutionSectionProps = {}) {
   // Gunakan data m1 - m10 sebagai default, atau custom problems jika diberikan secara spesifik
   const stackItems: CardStackItem[] = problemsAndSolutions
@@ -122,28 +120,15 @@ export function ProblemSolutionSection({
     : BUSINESS_PROBLEMS_M1_M10;
 
   return (
-    <section id="problem-solution" className="relative py-16 sm:py-24 overflow-hidden">
-      {/* Background Subtle Ambient Light */}
-      <div
-        className="pointer-events-none absolute right-1/4 top-1/4 h-[400px] w-[600px] rounded-full opacity-[0.08] blur-[150px] transition-colors duration-700"
-        style={{ backgroundColor: glowColor }}
-      />
-
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <SectionHeader
-          badge={badgeText}
-          title="Tantangan Bisnis &"
-          titleHighlight="Kendala Operasional"
-          description="Berbagai kendala kritis pada performa website dan sistem operasional yang kerap menghambat pertumbuhan bisnis Anda."
-        />
-
+    <section id="problem-solution" className="relative py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* 3D FANNED CARD STACK CONTAINER */}
         <div className="mt-12 sm:mt-16">
           <CardStack
             items={stackItems}
             initialIndex={0}
-            cardWidth={560}
-            cardHeight={350}
+            cardWidth={540}
+            cardHeight={360}
             overlap={0.48}
             spreadDeg={46}
             depthPx={140}

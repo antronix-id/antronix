@@ -23,6 +23,5 @@ export const NAV_LINKS: NavLink[] = [
     })),
   },
   { label: "Portofolio", href: "/portfolio" },
-  { label: "Harga", href: "/pricing" },
   { label: "Tentang Kami", href: "/tentang-kami" },
 ];

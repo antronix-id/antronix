@@ -226,23 +226,9 @@ export function CardStack<T extends CardStackItem>({
         tabIndex={0}
         onKeyDown={onKeyDown}
       >
-        {/* background wash / spotlight */}
+        {/* background soft floor shadow */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-6 mx-auto h-48 w-[70%] rounded-full bg-blue-500/10 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-40 w-[76%] rounded-full bg-black/40 blur-3xl"
-          aria-hidden="true"
-        />
-
-        {/* Side shadow vignettes to darken cards beyond the center 3 */}
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-44 bg-gradient-to-r from-background via-background/80 to-transparent z-40"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-44 bg-gradient-to-l from-background via-background/80 to-transparent z-40"
+          className="pointer-events-none absolute inset-x-0 bottom-2 mx-auto h-28 w-[60%] rounded-full bg-black/25 blur-3xl"
           aria-hidden="true"
         />
 
@@ -298,17 +284,25 @@ export function CardStack<T extends CardStackItem>({
                   }
                 : {};
 
+              // Soft realistic depth shadows
+              const depthShadow = isActive
+                ? "shadow-[0_22px_48px_-12px_rgba(0,0,0,0.7),0_8px_20px_-8px_rgba(0,0,0,0.5)]"
+                : abs === 1
+                  ? "shadow-[0_16px_32px_-10px_rgba(0,0,0,0.6),0_6px_14px_-6px_rgba(0,0,0,0.4)]"
+                  : "shadow-[0_10px_20px_-8px_rgba(0,0,0,0.5)]";
+
               return (
                 <motion.div
                   key={item.id}
                   className={cn(
-                    "absolute bottom-0 rounded-2xl border-2 overflow-hidden shadow-2xl bg-slate-950",
+                    "absolute bottom-0 rounded-2xl border overflow-hidden bg-slate-950",
                     "will-change-transform select-none",
+                    depthShadow,
                     isActive
-                      ? "border-white/20 ring-1 ring-white/25 cursor-grab active:cursor-grabbing"
+                      ? "border-white/20 ring-1 ring-white/20 cursor-grab active:cursor-grabbing"
                       : abs === 1
-                        ? "border-white/10 hover:border-white/25 cursor-pointer"
-                        : "border-black/50 dark:border-white/5 cursor-pointer",
+                        ? "border-white/10 hover:border-white/20 cursor-pointer"
+                        : "border-white/5 cursor-pointer",
                   )}
                   style={{
                     width: actualCardWidth,
@@ -329,7 +323,7 @@ export function CardStack<T extends CardStackItem>({
                         }
                   }
                   animate={{
-                    opacity: 1,
+                    opacity: abs > 2 ? 0.35 : abs === 2 ? 0.7 : abs === 1 ? 0.92 : 1,
                     x,
                     y: y + lift,
                     rotateZ,
@@ -357,14 +351,12 @@ export function CardStack<T extends CardStackItem>({
                       <DefaultFanCard item={item} active={isActive} />
                     )}
 
-                    {/* Dark shadow overlay: hanya 3 kartu (tengah, kiri, kanan) yang terlihat jelas; sisanya diberi shadow gelap pekat */}
+                    {/* Dark overlay: memfokuskan kartu aktif, meredupkan kartu samping secara halus */}
                     {abs > 0 && (
                       <div
                         className={cn(
                           "pointer-events-none absolute inset-0 rounded-2xl transition-all duration-300",
-                          abs === 1
-                            ? "bg-black/15"
-                            : "bg-black/85 backdrop-blur-[1px] shadow-[inset_0_0_60px_rgba(0,0,0,0.95)]",
+                          abs === 1 ? "bg-black/25" : "bg-black/55",
                         )}
                         aria-hidden="true"
                       />
@@ -472,7 +464,7 @@ export function DefaultFanCard({
         {item.imageSrc ? (
           <img
             src={item.imageSrc}
-            alt={item.title}
+            alt={item.title || "Tantangan"}
             className="h-full w-full object-cover"
             draggable={false}
             loading="eager"
@@ -482,16 +474,6 @@ export function DefaultFanCard({
             No image
           </div>
         )}
-      </div>
-
-      {/* subtle gradient overlay at bottom for text readability */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-
-      {/* content - title only */}
-      <div className="relative z-10 flex h-full flex-col justify-end p-4 sm:p-5">
-        <div className="text-base sm:text-lg font-bold text-white tracking-tight drop-shadow-md">
-          {item.title}
-        </div>
       </div>
     </div>
   );
